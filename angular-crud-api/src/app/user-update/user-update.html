@@ -1,0 +1,154 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Update User #{{userId}}</h2>
+            
+            @if (isLoading) {
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading user data...</p>
+                </div>
+            } @else {
+                <form [formGroup]="userForm" (ngSubmit)="updateUser()" enctype="multipart/form-data">
+                    
+                    <!-- First Name -->
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" 
+                               [class.is-invalid]="firstName?.invalid && firstName?.touched"
+                               formControlName="firstName">
+                        @if (firstName?.invalid && firstName?.touched) {
+                            <div class="invalid-feedback">
+                                @if (firstName?.errors?.['required']) {
+                                    <div>First name is required</div>
+                                }
+                                @if (firstName?.errors?.['minlength']) {
+                                    <div>First name must be at least 2 characters</div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" 
+                               [class.is-invalid]="lastName?.invalid && lastName?.touched"
+                               formControlName="lastName">
+                        @if (lastName?.invalid && lastName?.touched) {
+                            <div class="invalid-feedback">
+                                @if (lastName?.errors?.['required']) {
+                                    <div>Last name is required</div>
+                                }
+                                @if (lastName?.errors?.['minlength']) {
+                                    <div>Last name must be at least 2 characters</div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" 
+                               [class.is-invalid]="email?.invalid && email?.touched"
+                               formControlName="email">
+                        @if (email?.invalid && email?.touched) {
+                            <div class="invalid-feedback">
+                                @if (email?.errors?.['required']) {
+                                    <div>Email is required</div>
+                                }
+                                @if (email?.errors?.['email']) {
+                                    <div>Please enter a valid email address</div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" 
+                               formControlName="password"
+                               placeholder="New password (optional)">
+                        @if (password?.invalid && password?.touched) {
+                            <div class="invalid-feedback">
+                                Password must be at least 6 characters
+                            </div>
+                        }
+                        <div class="form-text">
+                            Leave blank to keep current password
+                        </div>
+                    </div>
+
+                    <!-- Profile Image -->
+                    <div class="mb-4">
+                        <label for="profileImage" class="form-label">Profile Image</label>
+                        
+                        @if (existingImageUrl) {
+                            <div class="mb-3">
+                                <p class="text-muted mb-1">Current Image:</p>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img [src]="existingImageUrl" 
+                                         alt="Current profile image" 
+                                         class="img-thumbnail" 
+                                         style="width: 100px; height: 100px; object-fit: cover;">
+                                    <button type="button" 
+                                            class="btn btn-outline-danger btn-sm"
+                                            (click)="removeImage()">
+                                        Remove Image
+                                    </button>
+                                </div>
+                                <div class="form-text mt-2">
+                                    Current image will be kept unless you upload a new one or click "Remove"
+                                </div>
+                            </div>
+                        }
+                        
+                        <input type="file" 
+                               id="profileImage"
+                               class="form-control" 
+                               accept="image/*"
+                               (change)="onFileSelected($event)">
+                        
+                        @if (selectedFile) {
+                            <div class="mt-2">
+                                <div class="alert alert-warning py-2">
+                                    <small>⚠️ New image selected: {{selectedFile.name}}</small>
+                                    <br>
+                                    <small>This will replace the current image</small>
+                                </div>
+                            </div>
+                        }
+                        
+                        <div class="form-text">
+                            Optional: Upload a new image to replace current. Leave empty to keep current image.
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" 
+                                class="btn btn-primary" 
+                                [disabled]="userForm.invalid || isSubmitting">
+                            @if (isSubmitting) {
+                                <span class="spinner-border spinner-border-sm me-2"></span>
+                                Updating...
+                            } @else {
+                                Update User
+                            }
+                        </button>
+                        
+                        <button type="button" 
+                                class="btn btn-outline-secondary"
+                                [routerLink]="['/users']">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

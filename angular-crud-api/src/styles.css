@@ -1,0 +1,23 @@
+/* Remove position: absolute and use flexbox */
+.footer {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    text-align: center;
+    color: white;
+    margin-top: auto; /* This pushes footer to bottom */
+}
+
+/* Add to your app.component.css or global styles */
+app-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+}
+
+/* Or if using a main container */
+.container-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}

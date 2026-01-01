@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">User List</h2>
+    <a routerLink="/users/create" class="btn btn-dark">Add User</a>
+  </div>
+
+  <table class="table table-bordered table-hover" *ngIf="users.length > 0">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">User ID</th>
+        <th scope="col">First Name</th>
+        <th scope="col">Last Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Image Profile</th>
+        <th scope="col">Status</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (user of users; track user.id; let i = $index) {
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.firstName }}</td>
+        <td>{{ user.lastName }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <img
+            [src]="'http://localhost:8080/uploads/' + user.profileImage"
+            [alt]="user.firstName + ' ' + user.lastName"
+            width="50"
+            height="50"
+            style="border-radius: 50%; object-fit: cover"
+          />
+        </td>
+
+        <td>
+          <span [class]="user.active ? 'badge bg-success' : 'badge bg-secondary'">
+            {{ user.active ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <!-- Option 1: Using routerLink (Recommended) -->
+          <a [routerLink]="['/users/edit', user.id]" class="btn btn-success btn-sm me-2"> Edit </a>
+
+          <!-- Option 2: Using the method (if you prefer) -->
+          <!-- <button (click)="editUser(user.id)" class="btn btn-success btn-sm me-2">Edit</button> -->
+          <button (click)="deleteUser(user.id)" class="btn btn-danger btn-sm">Delete</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="7" class="text-center">No users found</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

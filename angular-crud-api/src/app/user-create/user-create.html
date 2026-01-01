@@ -1,0 +1,120 @@
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Add New User</h2>
+            <form [formGroup]="userForm" (ngSubmit)="createUser()" enctype="multipart/form-data">
+                
+                <!-- First Name -->
+                <div class="mb-3">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        class="form-control" 
+                        [class.is-invalid]="firstName?.invalid && firstName?.touched"
+                        formControlName="firstName"
+                        required>
+                    @if (firstName?.invalid && firstName?.touched) {
+                        <div class="invalid-feedback">
+                            @if (firstName?.errors?.['required']) {
+                                <div>First name is required</div>
+                            }
+                            @if (firstName?.errors?.['minlength']) {
+                                <div>First name must be at least 2 characters</div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Last Name -->
+                <div class="mb-3">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        class="form-control" 
+                        [class.is-invalid]="lastName?.invalid && lastName?.touched"
+                        formControlName="lastName" 
+                        required>
+                    @if (lastName?.invalid && lastName?.touched) {
+                        <div class="invalid-feedback">
+                            @if (lastName?.errors?.['required']) {
+                                <div>Last name is required</div>
+                            }
+                            @if (lastName?.errors?.['minlength']) {
+                                <div>Last name must be at least 2 characters</div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-control" 
+                        [class.is-invalid]="email?.invalid && email?.touched"
+                        formControlName="email" 
+                        required>
+                    @if (email?.invalid && email?.touched) {
+                        <div class="invalid-feedback">
+                            @if (email?.errors?.['required']) {
+                                <div>Email is required</div>
+                            }
+                            @if (email?.errors?.['email']) {
+                                <div>Please enter a valid email address</div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-control" 
+                        [class.is-invalid]="password?.invalid && password?.touched"
+                        formControlName="password" 
+                        required>
+                    @if (password?.invalid && password?.touched) {
+                        <div class="invalid-feedback">
+                            @if (password?.errors?.['required']) {
+                                <div>Password is required</div>
+                            }
+                            @if (password?.errors?.['minlength']) {
+                                <div>Password must be at least 6 characters</div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Profile Image -->
+                <div class="mb-3">
+                    <label for="profileImage" class="form-label">Profile Image</label>
+                    <input 
+                        type="file" 
+                        id="profileImage" 
+                        class="form-control" 
+                        accept="image/*"
+                        (change)="onFileSelected($event)">
+                    @if (selectedFile) {
+                        <div class="mt-2 text-muted">
+                            <small>Selected: {{selectedFile.name}}</small>
+                        </div>
+                    }
+                    <div class="form-text">
+                        Optional: Upload a profile image (JPEG, PNG, GIF, WebP)
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">
+                    Add User
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
